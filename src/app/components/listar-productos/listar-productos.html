@@ -1,0 +1,42 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8 offset-lg-2">
+            <div class="card">
+                <div class="card-body text-center">
+                    <span class="titulo">LISTADO DE PRODUCTOS</span>
+                    <button class="btn btn-success float-end" routerLink="/crear-producto">NUEVO</button>
+                    <!-- Usa ngIf-else para manejar ambos casos -->
+                    <ng-container *ngIf="listProductos.length > 0; else noProducts">
+                    <table class="table table-striped mt-3">
+                        <thead>
+                            <tr>
+                                <th scope="col">Producto</th>
+                                <th scope="col">Categoria</th>
+                                <th scope="col">Ubicacion</th>
+                                <th scope="col">Precio</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="table-group-divider">
+                            <tr *ngFor="let producto of listProductos">
+                                <td>{{ producto.nombre }}</td>
+                                <td>{{ producto.categoria }}</td>
+                                <td>{{ producto.ubicacion }}</td>
+                                <td>{{ producto.precio | currency: 'USD'}}</td>
+                                <td>
+                                    <!-- Usamos y anadimos text-primary(AZUL) y text-danger(ROJO) de boostrap para cambio de color, ademas nos enfocamos los css por componente teniendo en cuenta que el style.css es uno general para todo el proyecto-"RECUERDA ORDEN Y MODULARIDAD"-->
+                                    <i [routerLink]="['/editar-producto', producto._id]" class="fa-solid fa-pen-to-square text-primary"></i>
+                                    <i (click)="eliminarProducto(producto._id)" class="fa-solid fa-trash text-danger"></i>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    </ng-container>
+                    <ng-template #noProducts>
+                        <h5 style="text-align: start; margin-top: 10px;">No hay productos para mostrar</h5>
+                    </ng-template>   
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
